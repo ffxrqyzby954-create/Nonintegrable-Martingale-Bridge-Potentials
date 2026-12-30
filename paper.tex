@@ -1,0 +1,197 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\ifdefined\pdfglyphtounicode
+\IfFileExists{glyphtounicode-cmr.tex}{\input{glyphtounicode-cmr.tex}}{}
+\pdfgentounicode=1
+\fi
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array,enumitem,longtable,calc}
+\usepackage{xspace}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\ri}{\operatorname{ri}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\co}{\preceq_{\mathrm{cx}}}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\SSM}{\mathcal S}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\NWZ}{Nutz, Wang and Zhang\xspace}
+\newcommand{\sectiontitle}[1]{\section{#1}}
+\newcommand{\AW}{\mathcal{AW}_1}
+\title[Nonintegrable martingale bridge potentials]{Nonintegrable potentials for the martingale Schr\"odinger bridge}
+\author{Zhouding Liu}
+\date{Preliminary Research Draft, December 31, 2026}
+\keywords{Martingale optimal transport, Schr\"odinger bridge, relative entropy, dual attainment}
+\begin{document}
+\begin{abstract}
+We construct a martingale Schr\"odinger bridge whose two static potentials
+are both nonintegrable in every exponential representation. Both marginals
+have smooth positive densities on the same bounded open interval. The bridge
+is equivalent to the product of its marginals and has finite relative entropy.
+The trading gain has uniformly bounded first moment over all martingale
+couplings. This gives a negative answer to the question following
+Assumption~2.3 of Nutz and Wiesel.
+\end{abstract}
+\maketitle
+\section{The endpoint condition}
+Let $\MM(\mu,\nu)$ denote the martingale couplings of two laws on the real
+line, and put $P=\mu\otimes\nu$. For $R\ll P$ write
+$H(R\mid P)=\int\log(dR/dP)\,dR$, with value $+\infty$ for $R\not\ll P$.
+A martingale Schr\"odinger bridge minimizes $H(\cdot\mid P)$ over $\MM(\mu,\nu)$.
+
+Suppose some $R\in\MM(\mu,\nu)$ is equivalent to $P$ and has finite entropy.
+Nutz and Wiesel \cite[Theorem~2.4]{NW} obtain an exponential representation
+\begin{equation}\label{density}
+ \log(d\pi/dP)=f(x)+g(y)-h(x)(y-x)
+\end{equation}
+of the bridge with integrable static terms, provided $\nu$ gives positive
+mass to each of the two closed exterior rays of the convex hull of
+$\supp\mu$. They ask whether the latter condition may be dropped.
+Their Example~4.1 concerns integrability of the trading gain under $P$.
+We examine the static terms under the prescribed marginals.
+
+\begin{theorem}\label{main}
+There are absolutely continuous probabilities $\mu,\nu$ with support
+$[0,1]$, symmetric about $1/2$ and with strictly positive $C^\infty$
+densities on $(0,1)$, for which the unique bridge $\pi$ satisfies
+$\pi\sim P$ and $H(\pi\mid P)<\infty$. It admits \eqref{density}, but
+every real measurable representation satisfies
+\[
+ \int f\,d\mu=+\infty,\qquad \int g\,d\nu=-\infty .
+\]
+In one such representation,
+$\sup_{R\in\MM(\mu,\nu)}\E_R|h(X)(Y-X)|\le2$.
+\end{theorem}
+
+A common translation gives centered marginals. The construction uses
+exponential tilts of a uniform law. The cost of concentrating a tilt at an
+endpoint grows like the logarithm of its parameter. Relative to the mixture
+of the tilts, the cost grows only like the logarithm of that logarithm.
+
+\section{Comparing entropies}
+We record how to verify optimality when separate integration of $f$ and $g$
+would lead to an undefined difference.
+\begin{lemma}\label{cancel}
+Let $\pi\in\MM(\mu,\nu)$ be equivalent to $P$ with finite entropy.
+Suppose \eqref{density} holds with finite measurable functions and the gain
+is integrable under every finite-entropy martingale coupling. Then for each such $R$,
+\[
+ H(R\mid P)=H(R\mid\pi)+H(\pi\mid P).
+\]
+\end{lemma}
+\begin{proof}
+Write $L=\log(d\pi/dP)$. We have $L\in L^1(\pi)$, since the negative part
+of $u\log u$ is bounded on $[0,\infty)$. Also $\E_R L^+<\infty$ by
+$uv\le u\log u-u+e^v$ with $u=dR/dP$, $v=L^+$, since $e^{L^+}\le 1+e^L$.
+The integrable gain has zero expectation by conditioning, first on
+$\{|h(X)|\le m\}$ and then letting $m$ increase.
+Consequently $D=f(X)+g(Y)$ is integrable under $\pi$, and $D^+$ is
+integrable under $R$.
+
+Set $T_m(s)=(-m)\vee(s\wedge m)$ and $D_m=T_m(f(X))-T_m(-g(Y))$.
+Both parts $D_m^\pm$ increase to $D^\pm$ because the absolute difference
+is the length of a fixed interval intersected with $[-m,m]$, with fixed
+sign. The marginals give $\E_R D_m=\E_\pi D_m\to\E_\pi D$.
+Monotone convergence on each part now gives $\E_R D^-<\infty$ and
+$\E_R D=\E_\pi D$. Hence $\E_R L=\E_\pi L$. Subtracting $L$ from
+$\log(dR/dP)$ proves the identity.
+\end{proof}
+
+\section{A mixture of exponential tilts}
+Let $\beta$ be uniform on $(0,1)$. For $t\in\R$ put
+\[
+ M(t)=\int e^{ty}\,\beta(dy),\qquad k_t(y)=e^{ty}/M(t),\qquad
+ P_t=k_t\beta,\qquad x(t)=(\log M)'(t).
+\]
+The map $x$ has derivative $\Var_{P_t}(Y)>0$. For $t>0$,
+\begin{align}
+ x(t)&=\frac{1}{1-e^{-t}}-\frac1t,\qquad 0<t(1-x(t))<1,\label{end}\\
+ D(t)&:=H(P_t\mid\beta)=tx(t)-\log M(t)\notag\\
+ &=\log t-1+\frac{t}{e^t-1}-\log(1-e^{-t})\ge\log t-1.\label{cost}
+\end{align}
+Reflection gives $x(-t)=1-x(t)$ and $D(-t)=D(t)$. Thus $x$ is a
+smooth diffeomorphism onto $(0,1)$.
+
+Choose the probability law
+\[
+ \lambda(dt)=\frac{c\,dt}{\sqrt{1+t^2}\,[1+\log(1+t^2)]^2}
+\]
+with normalizing constant $c$. Its density at infinity is comparable to
+$1/(|t|\log^2|t|)$. Sample $t$ from $\lambda$, set $X=x(t)$ and draw $Y$
+from $P_t$. The resulting law $\pi$ has marginals
+$\mu=x_\#\lambda$ and $\nu=a\beta$, where $a(y)=\int k_t(y)\,\lambda(dt)$.
+The choice of $x$ gives the martingale property. On
+$[\delta,1-\delta]$ the $j$th derivative of $k_t$ in $y$ is bounded by
+$C_j(1+|t|)^{j+1}e^{-\delta |t|}$ for $|t|\ge1$.
+This proves interior smoothness of $a$, and the parameters in $[-1,1]$
+give a positive uniform lower bound. The assertion about $\mu$ follows
+by change of variables. Symmetry follows by reflection.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+At $x=x(t)$ the density with respect to $P$ is $k_t(y)/a(y)>0$.
+For $t\ge2$ and $u\in[t/2,t]$ we have
+\[
+ \frac{k_u(y)}{k_t(y)}
+ =\frac ut\,\frac{1-e^{-t}}{1-e^{-u}}\,e^{(t-u)(1-y)}\ge\frac12.
+\]
+The $\lambda$-mass of this interval is at least
+$c_1/(1+\log t)^2$. By reflection and compactness for bounded $t$,
+\[
+ \frac{k_t(y)}{a(y)}\le C[1+\log(1+|t|)]^2.
+\]
+Its positive log is integrable under $\pi$, since
+$\int_1^\infty (1+\log u)u^{-2}\,du<\infty$. In particular $H(\pi\mid P)$
+is finite.
+
+Take $f(x(t))=D(t)$, $g(y)=-\log a(y)$ and $h(x(t))=-t$.
+This gives \eqref{density}. Under any martingale coupling $R$,
+\[
+ \E_R[|Y-X|\mid X]\le 2\min(X,1-X)
+\]
+by equality of the two conditional one-sided deviations. Equation
+\eqref{end} and reflection bound the absolute first moment of the gain by
+$2$. Lemma~\ref{cancel} and strict positivity of relative entropy between
+distinct laws establish optimality and uniqueness.
+
+Equation \eqref{cost} gives $\int f\,d\mu=\infty$. Since $f\ge0$,
+$g$ is bounded above and $f(X)+g(Y)\in L^1(\pi)$, it follows that
+$\int g\,d\nu=-\infty$. Finally, subtract two representations and fix one
+$x$ in a full $\mu$-measure set. The difference in $g$ must equal $Ay+B$
+for $\nu$-almost every $y$. Substitution and comparison of affine
+coefficients give differences $A$ in $h$ and $-Ax-B$ in $f$.
+All these changes are bounded on the supports.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{NW} M. Nutz and J. Wiesel,
+\emph{On the martingale Schr\"odinger bridge between two distributions},
+\href{https://arxiv.org/abs/2401.05209v2}{arXiv:2401.05209v2} (2025).
+\end{thebibliography}
+\end{document}
